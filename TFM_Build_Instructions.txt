@@ -1,0 +1,70 @@
+cmake -G"Unix Makefiles" -S "C:\Users\hello\Documents\TrustedFirmwareM\trusted_firmware_m" -B "C:\Users\hello\Documents\TrustedFirmwareM\trusted_firmware_m\build" -DTFM_PLATFORM=rpi/rp2350 -DTFM_PROFILE=profile_medium -DTFM_MULTI_CORE_TOPOLOGY=ON -DPICO_SDK_PATH="C:\Users\hello\Documents\pico-sdk"
+
+
+
+cmake -S . -B build -DTFM_PLATFORM=rpi/rp2350 -DTFM_PROFILE=profile_medium -DTFM_MULTI_CORE_TOPOLOGY=ON -DPICO_SDK_PATH="C:\Users\hello\Documents\pico-sdk" -G Ninja
+
+cmake -S . -B build -DTFM_PLATFORM=rpi/rp2350 -DTFM_PROFILE=profile_medium -DPLATFORM_DEFAULT_PROVISIONING=OFF -DTFM_DUMMY_PROVISIONING=ON -DPICO_SDK_PATH="C:\Users\hello\Documents\pico-sdk" 
+
+
+
+
+#From the tfm_main folder
+pip install -e .
+
+set TFM_TEST_SRC=C:/tfm/tf-m-tests
+set TFM_MAIN_SRC=C:/tfm/trusted-firmware-m
+set PICO_SDK_SRC=C:/Users/hello/Documents/pico-sdk
+
+#SPE
+cmake -S %TFM_TEST_SRC%/tests_reg/spe -B %TFM_TEST_SRC%/tests_reg/spe/build_rpi_single -DTFM_PLATFORM=rpi/rp2350 -DTFM_TOOLCHAIN_FILE=%TFM_MAIN_SRC%/toolchain_GNUARM.cmake -DCONFIG_TFM_SOURCE_PATH=%TFM_MAIN_SRC% -DPICO_SDK_PATH=%PICO_SDK_SRC% -DTFM_PROFILE=profile_medium -DPLATFORM_DEFAULT_PROVISIONING=OFF -DTFM_DUMMY_PROVISIONING=ON -DTEST_S=ON -DTEST_NS=ON -G Ninja -DCMAKE_BUILD_TYPE=Debug
+
+cmake -S %TFM_TEST_SRC%/tests_reg/spe -B %TFM_TEST_SRC%/tests_reg/spe/build_rpi_single -DTFM_PLATFORM=rpi/rp2350 -DTFM_TOOLCHAIN_FILE=%TFM_MAIN_SRC%/toolchain_GNUARM.cmake -DCONFIG_TFM_SOURCE_PATH=%TFM_MAIN_SRC% -DTFM_PROFILE=profile_medium -DTFM_PARTITION_PROVISIONING=OFF -DTEST_S=ON -DTEST_NS=ON -G Ninja -DCMAKE_BUILD_TYPE=Debug
+
+cmake --build %TFM_TEST_SRC%/tests_reg/spe/build_rpi_single -- -j8 install
+
+
+#NSPE
+cmake -S %TFM_TEST_SRC%/tests_reg -B %TFM_TEST_SRC%/tests_reg/build_rpi_single -DCONFIG_SPE_PATH=%TFM_TEST_SRC%/tests_reg/spe/build_rpi_single/api_ns -DTFM_TOOLCHAIN_FILE=%TFM_TEST_SRC%/tests_reg/spe/build_rpi_single/api_ns/cmake/toolchain_ns_GNUARM.cmake -DPLATFORM_DEFAULT_PROVISIONING=OFF -DTFM_DUMMY_PROVISIONING=ON -DTFM_MULTI_CORE_TOPOLOGY=ON -G Ninja -DCMAKE_BUILD_TYPE=Debug
+
+cmake --build %TFM_TEST_SRC%/tests_reg/build_rpi_single -- -j8
+
+
+C:\tfm\trusted_firmware_m\platform\ext\target\rpi\pico_uf2.sh C:/tfm/tf-m-tests build_rpi_single
+
+
+
+
+
+
+
+
+
+
+
+cmake -S . -B build -DTFM_PLATFORM=rpi/rp2350 -DTFM_PROFILE=profile_medium -DCMAKE_C_COMPILER=$HOME/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc -DTFM_MULTI_CORE_TOPOLOGY=ON -G Ninja
+
+cmake --build build -- install
+
+
+cmake -S . -B build -DTFM_PLATFORM=rpi/rp2350 -G Ninja
+
+
+cmake --build "C:\Users\hello\Documents\TrustedFirmwareM\trusted_firmware_m\build" -- install
+
+
+cmake -S "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe" -B "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single" -DPICO_SDK_PATH="C:\Users\hello\Documents\pico-sdk" -DTFM_PLATFORM=rpi/rp2350 -DTFM_TOOLCHAIN_FILE="C:\Users\hello\Documents\TrustedFirmwareM\trusted_firmware_m\toolchain_GNUARM.cmake" -DCONFIG_TFM_SOURCE_PATH="C:\Users\hello\Documents\TrustedFirmwareM\trusted_firmware_m" -DTFM_PROFILE=profile_medium -DPLATFORM_DEFAULT_PROVISIONING=OFF -DTEST_S=ON -DTEST_NS=ON -G Ninja
+
+
+cmake --build "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single" -- -j8 install
+
+
+cmake -S "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg"
+-B "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single"
+-DCONFIG_SPE_PATH="C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single\api_ns"
+-DTFM_TOOLCHAIN_FILE=<TF-M-tests source dir>/tests_reg/spe/build_rpi_single/api_ns/cmake/toolchain_ns_GNUARM.cmake
+
+
+
+
+C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single\build-spe\lib\ext && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/hello/Documents/TrustedFirmwareM/tf-m-tests/tests_reg/spe/build_rpi_single/build-spe/lib/ext/pico_sdk-subbuild/pico_sdk-populate-prefix/tmp/pico_sdk-populate-gitclone.cmake && "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/hello/Documents/TrustedFirmwareM/tf-m-tests/tests_reg/spe/build_rpi_single/build-spe/lib/ext/pico_sdk-subbuild/pico_sdk-populate-prefix/src/pico_sdk-populate-stamp/pico_sdk-populate-download"
