@@ -33,6 +33,18 @@ cmake --build %TFM_TEST_SRC%/tests_reg/build_rpi_single -- -j8
 C:\tfm\trusted_firmware_m\platform\ext\target\rpi\pico_uf2.sh C:/tfm/tf-m-tests build_rpi_single
 
 
+.\openocd.exe -s scripts -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 500; program C:/tfm/trusted-firmware-m/platform/ext/target/rpi/nullbytes2M.bin 0x10000000 verify reset exit"
+
+.\openocd.exe -s scripts -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 500; program C:/tfm/tf-m-tests/tests_reg/spe/build_rpi_single/bin/bl2.bin 0x10000000 verify reset exit"
+
+
+.\openocd.exe -s scripts -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 500; program C:/tfm/tf-m-tests/tests_reg/build_rpi_single/bin/tfm_s_ns_signed.bin 0x10011000 verify reset exit"
+
+
+
+
+
+
 
 
 
@@ -63,6 +75,7 @@ cmake -S "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg"
 -B "C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single"
 -DCONFIG_SPE_PATH="C:\Users\hello\Documents\TrustedFirmwareM\tf-m-tests\tests_reg\spe\build_rpi_single\api_ns"
 -DTFM_TOOLCHAIN_FILE=<TF-M-tests source dir>/tests_reg/spe/build_rpi_single/api_ns/cmake/toolchain_ns_GNUARM.cmake
+
 
 
 
