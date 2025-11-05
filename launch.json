@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+        "name": "Attach to TF-M (RP2350 single-core)",
+        "type": "cortex-debug",
+        "request": "attach",
+        "cwd": "${workspaceFolder}",
+        "executable": "${workspaceFolder}/tf-m-tests/tests_reg/spe/build_rpi_single/bin/tfm_s.axf",
+        "servertype": "openocd",
+        "serverpath": "${userHome}\\openocd\\bin\\openocd.exe",
+        "gdbPath": "${userHome}/.pico-sdk/toolchain/14_2_Rel1/bin/arm-none-eabi-gdb.exe",
+        "device": "RP2350",
+        "configFiles": [
+            "interface/cmsis-dap.cfg",
+            "target/rp2350.cfg"
+        ],
+        "searchDir": [
+            "C:/Users/hello/openocd/share/openocd/scripts"
+        ],
+        "svdFile": "${userHome}/.pico-sdk/sdk/2.1.1/src/rp2350/hardware_regs/RP2350.svd",
+        "hardwareBreakpoints": true,
+        "svdLoad": true,
+        "showDevDebugOutput": "raw",
+        "runToMain": false,
+        "loadFiles": true,
+        "overrideLaunchCommands": [
+            "monitor reset halt",
+            //"source C:/tfm/load_tfm_symbols.gdb"
+            "symbol-file C:/tfm/tf-m-tests/tests_reg/spe/build_rpi_single/bin/tfm_s.axf",
+            "add-symbol-file C:/tfm/tf-m-tests/tests_reg/build_rpi_single/bin/tfm_ns.axf 0x10071600",
+            "monitor sleep 100",
+            "thbreak main",
+            "continue"
+        ],
+        "openOCDLaunchCommands": [
+            "adapter speed 500"
+        ],
+        "sourceFileMap": {
+            "C:/tfm": "${workspaceFolder}"
+        },
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Erase flash (nullbytes2M.bin)",
+      "type": "shell",
+      "command": "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\openocd.exe",
+      "args": [
+        "-s", "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\scripts",
+        "-f", "interface/cmsis-dap.cfg",
+        "-f", "target/rp2350.cfg",
+        "-c", "adapter speed 500; program C:/tfm/trusted-firmware-m/platform/ext/target/rpi/nullbytes2M.bin 0x10000000 verify reset exit"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash BL2 (bootloader)",
+      "type": "shell",
+      "command": "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\openocd.exe",
+      "args": [
+        "-s", "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\scripts",
+        "-f", "interface/cmsis-dap.cfg",
+        "-f", "target/rp2350.cfg",
+        "-c", "adapter speed 500; program C:/tfm/tf-m-tests/tests_reg/spe/build_rpi_single/bin/bl2.bin 0x10000000 verify reset exit"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash TF-M (S+NS image)",
+      "type": "shell",
+      "command": "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\openocd.exe",
+      "args": [
+        "-s", "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\scripts",
+        "-f", "interface/cmsis-dap.cfg",
+        "-f", "target/rp2350.cfg",
+        "-c", "adapter speed 500; program C:/tfm/tf-m-tests/tests_reg/build_rpi_single/bin/tfm_s_ns_signed.bin 0x10011000 verify reset exit"
+      ],
+      "problemMatcher": []
+    },
+    {
+        "label": "Full Flash (Erase + BL2 + TF-M)",
+        "type": "shell",
+        "options": {
+          "shell": {
+            "executable": "cmd.exe",
+            "args": ["/c"]
+          }
+        },
+        "command": "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\openocd.exe",
+        "args": [
+          "-s", "C:\\Users\\hello\\.pico-sdk\\openocd\\0.12.0+dev\\scripts",
+          "-f", "interface/cmsis-dap.cfg",
+          "-f", "target/rp2350.cfg",
+          "-c", "adapter speed 500; program C:/tfm/trusted-firmware-m/platform/ext/target/rpi/nullbytes2M.bin 0x10000000 verify reset exit"
+        ],
+        "dependsOn": [
+          "Flash BL2 (bootloader)",
+          "Flash TF-M (S+NS image)"
+        ],
+        "dependsOrder": "sequence",
+        "problemMatcher": []
+    }
+  ]
+}

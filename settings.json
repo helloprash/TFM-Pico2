@@ -1,0 +1,7 @@
+{
+    "idf.pythonInstallPath": "C:\\Users\\hello\\.espressif\\tools\\idf-python\\3.11.2\\python.exe",
+    "debug.openDebug": "openOnSessionStart",
+    "debug.openDebugView": true,
+    "debug.openExplorerOnEnd": "never",
+    "cmake.sourceDirectory": "C:/tfm/trusted-firmware-m"
+}
